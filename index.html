@@ -14,7 +14,7 @@
     <main class="app">
 
         <header class="header">
-            <div class="avatar">❤️</div>
+            <div class="avatar" aria-hidden="true">❤️</div>
 
             <div>
                 <h1>Пятница AI</h1>
@@ -22,46 +22,72 @@
             </div>
         </header>
 
-        <section id="chat" class="chat">
+        <section id="chat" class="chat" aria-live="polite">
 
             <div class="message friday">
                 <div class="message-name">
                     Пятница
                 </div>
 
-                <div class="bubble">
-                 Здраствуй! Что-то случилось? Я Пятница ваш персональный помощник.<br
+                <div class="bubble">Здравствуй! Что-то случилось? Я Пятница, твой персональный помощник.
 
-                  Я Пятница. Расскажи, что произошло,
-                    и я постараюсь тебя поддержать.
-                </div>
+Расскажи, что произошло, и я постараюсь тебя поддержать.
+
+Ещё я могу помочь с задачами по математике и физике: нажми 📷 и пришли фото условия.</div>
             </div>
 
         </section>
 
-        <div id="typing" class="typing">
-            Пятница печатает...
+        <div id="typing" class="typing" role="status">
+            Пятница печатает<span class="dots"><span>.</span><span>.</span><span>.</span></span>
         </div>
 
         <section class="input-area">
+
+            <div id="photoPreview" class="photo-preview" hidden>
+                <img id="photoPreviewImg" alt="Выбранное фото">
+                <button
+                    type="button"
+                    id="photoRemove"
+                    class="photo-remove"
+                    onclick="removePhoto()"
+                    aria-label="Убрать фото"
+                    title="Убрать фото"
+                >✕</button>
+            </div>
 
             <textarea
                 id="userText"
                 placeholder="Напиши сообщение..."
                 rows="2"
+                aria-label="Сообщение"
             ></textarea>
 
             <div class="buttons">
 
                 <button
+                    type="button"
+                    id="photoButton"
+                    onclick="choosePhoto()"
+                    title="Прикрепить фото задачи"
+                    aria-label="Прикрепить фото задачи"
+                >
+                    📷
+                </button>
+
+                <button
+                    type="button"
                     id="voiceButton"
                     onclick="startVoice()"
                     title="Голосовой ввод"
+                    aria-label="Голосовой ввод"
                 >
                     🎤
                 </button>
 
                 <button
+                    type="button"
+                    id="sendButton"
                     onclick="sendMessage()"
                     class="send-button"
                 >
@@ -70,15 +96,22 @@
 
             </div>
 
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                hidden
+            >
+
         </section>
 
         <div class="extra-buttons">
 
-            <button onclick="readLastAnswer()">
+            <button type="button" onclick="readLastAnswer()">
                 🔊 Прочитать ответ
             </button>
 
-            <button onclick="clearChat()">
+            <button type="button" onclick="clearChat()">
                 🗑️ Очистить чат
             </button>
 
@@ -86,7 +119,9 @@
 
         <p class="notice">
             Пятница — виртуальный помощник.
-            Она не заменяет специалистов она может только выслушать.
+            Она не заменяет специалистов, она может только выслушать.
+            Голосовой ввод обрабатывает твой браузер, а текст и фото
+            отправляются в GigaChat, чтобы получить ответ.
         </p>
 
     </main>
