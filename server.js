@@ -1,4 +1,8 @@
 const { Agent } = require("node:https");
+const fs = require("node:fs");
+const { File } = require("node:buffer");
+const os = require("node:os");
+const path = require("node:path");
 
 const httpsAgent = new Agent({
     rejectUnauthorized: false
@@ -9,35 +13,35 @@ require("dotenv").config();
 
 const app = express();
 
-app.use(express.json());
-app.use(express.static("."));
+app.set("trust proxy", 1);
+
+// фото приходит как base64, поэтому лимит больше стандартного
+app.use(express.json({ limit: "12mb" }));
+
+// Раздаём только файлы сайта. Раньше было express.static("."),
+// из-за чего через браузер можно было скачать server.js и .env.
+const siteDir = __dirname;
+
+app.get("/", (req, res) => {
+    res.sendFile(path.join(siteDir, "index.html"));
+});
+
+app.get("/style.css", (req, res) => {
+    res.sendFile(path.join(siteDir, "style.css"));
+});
+
+app.get("/script.js", (req, res) => {
+    res.sendFile(path.join(siteDir, "script.js"));
+});
 
 const client = new GigaChat({
     credentials: process.env.GIGACHAT_CREDENTIALS,
     scope: "GIGACHAT_API_PERS",
     model: "GigaChat-2-Max",
     httpsAgent: httpsAgent
-}); 
+});
 
-app.post("/api/support", async (req, res) => {
-    console.log("Получено сообщение от сайта!");
-
-    try {
-        const messages = req.body.messages;
-
-        if (!Array.isArray(messages) || messages.length === 0) {
-            return res.status(400).json({
-                error: "Нет сообщений"
-            });
-        }
-
-        console.log("Отправляю запрос в GigaChat...");
-
-        const response = await client.chat({
-            messages: [
-                {
-                    role: "system",
-                    content: `
+const SYSTEM_PROMPT = `
 Ты — Пятница, доброжелательный виртуальный помощник.
 
 Отвечай на русском языке.
@@ -57,7 +61,154 @@ app.post("/api/support", async (req, res) => {
 
 Твоя задача — поддерживать человека
 и помогать ему спокойно разобраться в ситуации.
-`
+
+Ещё ты помогаешь с задачами по математике и физике,
+в том числе по фотографии:
+- сначала коротко перепиши условие, как ты его поняла с фото;
+- если фото нечёткое или часть условия не видна, честно скажи об этом
+  и попроси прислать фото лучше, а не придумывай данные;
+- решай по шагам, объясняя каждый шаг простыми словами;
+- для физики запиши «Дано», переведи единицы в СИ, укажи формулы и подставь числа;
+- в конце проверь ответ и выдели его отдельной строкой «Ответ: ...»;
+- формулы пиши обычным текстом без LaTeX: используй ², ³, √, ×, ÷, π,
+  а дроби записывай через «/», например (a + b) / 2.
+`;
+
+const PHOTO_RE = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/;
+
+// Простое ограничение частоты запросов с одного IP,
+// чтобы сайт не слили в ноль по лимитам GigaChat.
+const hits = new Map();
+const WINDOW_MS = 60 * 1000;
+const MAX_PER_WINDOW = 20;
+
+function rateLimited(ip) {
+    const now = Date.now();
+    const list = (hits.get(ip) || []).filter(t => now - t < WINDOW_MS);
+
+    list.push(now);
+    hits.set(ip, list);
+
+    return list.length > MAX_PER_WINDOW;
+}
+
+setInterval(() => {
+    const now = Date.now();
+
+    for (const [ip, list] of hits) {
+        if (list.every(t => now - t >= WINDOW_MS)) {
+            hits.delete(ip);
+        }
+    }
+}, WINDOW_MS).unref();
+
+function cleanMessages(raw) {
+
+    if (!Array.isArray(raw)) {
+        return [];
+    }
+
+    // берём только role/content и только user/assistant,
+    // чтобы с сайта нельзя было подсунуть свой system-промпт
+    return raw
+        .filter(m =>
+            m &&
+            (m.role === "user" || m.role === "assistant") &&
+            typeof m.content === "string" &&
+            m.content.trim() !== ""
+        )
+        .map(m => ({
+            role: m.role,
+            content: m.content.slice(0, 4000)
+        }))
+        .slice(-20);
+}
+
+async function uploadPhoto(dataUrl) {
+
+    const match = PHOTO_RE.exec(dataUrl);
+
+    if (!match) {
+        throw Object.assign(new Error("bad photo"), { status: 400 });
+    }
+
+    const ext = match[1] === "jpeg" ? "jpg" : match[1];
+    const buffer = Buffer.from(match[2], "base64");
+
+    if (buffer.length > 8 * 1024 * 1024) {
+        throw Object.assign(new Error("photo too large"), { status: 413 });
+    }
+
+    const tmpPath = path.join(
+        os.tmpdir(),
+        `friday-${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
+    );
+
+    fs.writeFileSync(tmpPath, buffer);
+
+   try {
+    const mimeType =
+        ext === "jpg" ? "image/jpeg" : `image/${ext}`;
+
+    const upload = new File(
+        [buffer],
+        `photo.${ext}`,
+        { type: mimeType }
+    );
+
+    const file = await client.uploadFile(upload);
+
+    console.log("Фото загружено:", file.id);
+
+    return file.id;
+
+} finally {
+    fs.unlink(tmpPath, () => {});
+}
+}
+app.post("/api/support", async (req, res) => {
+    console.log("Получено сообщение от сайта!");
+
+    if (rateLimited(req.ip)) {
+        return res.status(429).json({
+            error: "Слишком много запросов, подожди минуту"
+        });
+    }
+
+    try {
+        const messages = cleanMessages(req.body.messages);
+
+        if (messages.length === 0) {
+            return res.status(400).json({
+                error: "Нет сообщений"
+            });
+        }
+
+        // фото прикрепляем к последнему сообщению пользователя
+        if (req.body.image) {
+
+            const last = messages[messages.length - 1];
+
+            if (last.role !== "user") {
+                return res.status(400).json({
+                    error: "Фото нужно отправлять вместе с сообщением"
+                });
+            }
+
+            console.log("Загружаю фото в GigaChat...");
+
+            const fileId = await uploadPhoto(req.body.image);
+
+            last.attachments = [fileId];
+        }
+
+        console.log("Отправляю запрос в GigaChat...");
+
+        const response = await client.chat({
+            messages: [
+                {
+                    role: "system",
+                    content: SYSTEM_PROMPT
                 },
                 ...messages
             ]
@@ -75,6 +226,18 @@ app.post("/api/support", async (req, res) => {
     } catch (error) {
         console.error("ОШИБКА GIGACHAT:");
         console.error(error);
+
+        if (error.status === 400) {
+            return res.status(400).json({
+                error: "Не удалось прочитать фото"
+            });
+        }
+
+        if (error.status === 413) {
+            return res.status(413).json({
+                error: "Фото слишком большое"
+            });
+        }
 
         res.status(500).json({
             error: "Не удалось получить ответ от Пятницы"
