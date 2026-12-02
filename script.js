@@ -2,68 +2,80 @@ let conversation = [];
 
 let lastAnswer = "";
 
-const chat =
-    document.getElementById("chat");
+let busy = false;
 
-const userText =
-    document.getElementById("userText");
+// Выбранное фото (data URL после сжатия) или null
+let pendingPhoto = null;
 
-const typing =
-    document.getElementById("typing");
+const MAX_PHOTO_SIDE = 1600;
 
-function addMessage(
-    text,
-    sender
-) {
+const chat = document.getElementById("chat");
+const userText = document.getElementById("userText");
+const typing = document.getElementById("typing");
+const sendButton = document.getElementById("sendButton");
+const voiceButton = document.getElementById("voiceButton");
+const photoInput = document.getElementById("photoInput");
+const photoPreview = document.getElementById("photoPreview");
+const photoPreviewImg = document.getElementById("photoPreviewImg");
 
-    const message =
-        document.createElement("div");
+/* MESSAGES */
 
-    message.className =
-        `message ${sender}`;
+function addMessage(text, sender, imageUrl) {
 
-    const name =
-        document.createElement("div");
+    const message = document.createElement("div");
+    message.className = `message ${sender}`;
 
-    name.className =
-        "message-name";
+    const name = document.createElement("div");
+    name.className = "message-name";
+    name.textContent = sender === "user" ? "Ты" : "Пятница";
 
-    name.textContent =
-        sender === "user"
-            ? "Ты"
-            : "Пятница";
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
 
-    const bubble =
-        document.createElement("div");
+    if (imageUrl) {
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = "Фото задачи";
+        bubble.appendChild(img);
+    }
 
-    bubble.className =
-        "bubble";
-
-    bubble.textContent = text;
+    bubble.appendChild(document.createTextNode(text));
 
     message.appendChild(name);
-
     message.appendChild(bubble);
-
     chat.appendChild(message);
 
-    chat.scrollTop =
-        chat.scrollHeight;
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function setBusy(value) {
+    busy = value;
+    sendButton.disabled = value;
+    typing.style.display = value ? "block" : "none";
+
+    if (value) {
+        chat.scrollTop = chat.scrollHeight;
+    }
 }
 
 async function sendMessage() {
 
-    const text =
-        userText.value.trim();
-
-    if (text === "") {
+    if (busy) {
         return;
     }
 
-    addMessage(
-        text,
-        "user"
-    );
+    let text = userText.value.trim();
+    const photo = pendingPhoto;
+
+    if (text === "" && !photo) {
+        return;
+    }
+
+    if (text === "" && photo) {
+        text = "Реши задачу с фото. Объясни решение по шагам.";
+    }
+
+    addMessage(text, "user", photo);
 
     conversation.push({
         role: "user",
@@ -71,48 +83,40 @@ async function sendMessage() {
     });
 
     userText.value = "";
+    removePhoto();
 
-    typing.style.display =
-        "block";
+    setBusy(true);
 
     try {
 
-        const response =
-            await fetch(
-                "/api/support",
-                {
-                    method: "POST",
+        const response = await fetch("/api/support", {
+            method: "POST",
 
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
+            headers: {
+                "Content-Type": "application/json"
+            },
 
-                    body: JSON.stringify({
-                        messages:
-                            conversation
-                    })
-                }
-            );
+            body: JSON.stringify({
+                messages: conversation,
+                image: photo
+            })
+        });
 
-        const data =
-            await response.json();
+        let data = {};
 
-        if (!response.ok) {
-
-            throw new Error(
-                data.error ||
-                "Ошибка сервера"
-            );
+        try {
+            data = await response.json();
+        } catch (e) {
+            // сервер вернул не JSON
         }
 
-        lastAnswer =
-            data.answer;
+        if (!response.ok) {
+            throw new Error(data.error || "Ошибка сервера");
+        }
 
-        addMessage(
-            data.answer,
-            "friday"
-        );
+        lastAnswer = data.answer;
+
+        addMessage(data.answer, "friday");
 
         conversation.push({
             role: "assistant",
@@ -123,35 +127,124 @@ async function sendMessage() {
 
         console.error(error);
 
+        // неудачное сообщение убираем из истории, чтобы не ломать диалог
+        conversation.pop();
+
         addMessage(
-            "Извини, сейчас я не смогла ответить. Проверь, запущен ли сервер.",
+            "Извини, сейчас я не смогла ответить. Проверь, запущен ли сервер, и попробуй ещё раз.",
             "friday"
         );
 
     } finally {
 
-        typing.style.display =
-            "none";
+        setBusy(false);
     }
 }
 
 /* ENTER */
 
-userText.addEventListener(
-    "keydown",
-    function(event) {
+userText.addEventListener("keydown", function (event) {
 
-        if (
-            event.key === "Enter" &&
-            !event.shiftKey
-        ) {
+    if (event.key === "Enter" && !event.shiftKey) {
 
-            event.preventDefault();
+        event.preventDefault();
 
-            sendMessage();
-        }
+        sendMessage();
     }
-);
+});
+
+/* PHOTO */
+
+function choosePhoto() {
+    photoInput.click();
+}
+
+function removePhoto() {
+    pendingPhoto = null;
+    photoInput.value = "";
+    photoPreviewImg.removeAttribute("src");
+    photoPreview.hidden = true;
+}
+
+function loadAndResize(file) {
+
+    return new Promise(function (resolve, reject) {
+
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+
+        img.onload = function () {
+
+            let width = img.naturalWidth;
+            let height = img.naturalHeight;
+
+            const scale = Math.min(
+                1,
+                MAX_PHOTO_SIDE / Math.max(width, height)
+            );
+
+            width = Math.round(width * scale);
+            height = Math.round(height *scale);
+
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+
+            // белый фон, чтобы прозрачные PNG не стали чёрными
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            URL.revokeObjectURL(url);
+
+            resolve(canvas.toDataURL("image/jpeg", 0.85));
+        };
+
+        img.onerror = function () {
+            URL.revokeObjectURL(url);
+            reject(new Error("Не удалось открыть изображение"));
+        };
+
+        img.src = url;
+    });
+}
+
+photoInput.addEventListener("change", async function () {
+
+    const file = photoInput.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        alert("Выбери файл-изображение.");
+        photoInput.value = "";
+        return;
+    }
+
+    try {
+
+        pendingPhoto = await loadAndResize(file);
+
+        photoPreviewImg.src = pendingPhoto;
+        photoPreview.hidden = false;
+
+        userText.focus();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Не получилось открыть это фото. Попробуй сделать скриншот или другой формат (JPG или PNG)."
+        );
+
+        removePhoto();
+    }
+});
 
 /* READ ANSWER */
 
@@ -161,27 +254,16 @@ function readLastAnswer() {
         return;
     }
 
-    if (
-        "speechSynthesis"
-        in window
-    ) {
+    if ("speechSynthesis" in window) {
 
-        const speech =
-            new SpeechSynthesisUtterance(
-                lastAnswer
-            );
+        const speech = new SpeechSynthesisUtterance(lastAnswer);
 
         speech.lang = "ru-RU";
-
         speech.rate = 0.95;
-
         speech.pitch = 1;
 
         speechSynthesis.cancel();
-
-        speechSynthesis.speak(
-            speech
-        );
+        speechSynthesis.speak(speech);
     }
 }
 
@@ -195,43 +277,38 @@ function startVoice() {
 
     if (!SpeechRecognition) {
 
-        alert(
-            "Голосовой ввод не поддерживается этим браузером."
-        );
+        alert("Голосовой ввод не поддерживается этим браузером.");
 
         return;
     }
 
-    const recognition =
-        new SpeechRecognition();
+    const recognition = new SpeechRecognition();
 
-    recognition.lang =
-        "ru-RU";
+    recognition.lang = "ru-RU";
+    recognition.interimResults = false;
 
-    recognition.interimResults =
-        false;
+    voiceButton.classList.add("active");
+
+    recognition.onresult = function (event) {
+
+        const text = event.results[0][0].transcript;
+
+        userText.value = userText.value
+            ? userText.value + " " + text
+            : text;
+
+        userText.focus();
+    };
+
+    recognition.onerror = function () {
+        console.log("Голосовой ввод завершён с ошибкой.");
+    };
+
+    recognition.onend = function () {
+        voiceButton.classList.remove("active");
+    };
 
     recognition.start();
-
-    recognition.onresult =
-        function(event) {
-
-            const text =
-                event.results[0][0].transcript;
-
-            userText.value =
-                text;
-
-            userText.focus();
-        };
-
-    recognition.onerror =
-        function() {
-
-            console.log(
-                "Голосовой ввод завершён."
-            );
-        };
 }
 
 /* CLEAR */
@@ -242,18 +319,22 @@ function clearChat() {
 
     lastAnswer = "";
 
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+
+    removePhoto();
+
     chat.innerHTML = `
         <div class="message friday">
 
             <div class="message-name">
                 Пятница
-                </div>
-
-            <div class="bubble">
-                Чат очищен ❤️<
-
-                Можешь начать новый разговор.
             </div>
+
+            <div class="bubble">Чат очищен ❤️
+
+Можешь начать новый разговор.</div>
 
         </div>
     `;
