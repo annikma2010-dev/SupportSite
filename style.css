@@ -119,6 +119,8 @@ body {
     line-height: 1.5;
 
     white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
 }
 
 .friday .bubble {
@@ -131,6 +133,17 @@ body {
     border-bottom-right-radius: 5px;
 }
 
+.bubble img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 260px;
+
+    border-radius: 12px;
+
+    margin-bottom: 8px;
+}
+
 /* TYPING */
 
 .typing {
@@ -141,6 +154,28 @@ body {
     color: #aaa4c5;
 
     font-size: 14px;
+}
+
+.dots span {
+    animation: blink 1.2s infinite;
+}
+
+.dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes blink {
+    0%, 80%, 100% {
+        opacity: 0.2;
+    }
+
+    40% {
+        opacity: 1;
+    }
 }
 
 /* INPUT */
@@ -208,6 +243,22 @@ button:hover {
     background: rgba(255, 255, 255, 0.18);
 }
 
+button:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #7959ff;
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+}
+
+button.active {
+    background: #6d4aff;
+}
+
 .send-button {
     flex: 1;
 
@@ -216,6 +267,49 @@ button:hover {
 
 .send-button:hover {
     background: #7959ff;
+}
+
+/* PHOTO PREVIEW */
+
+.photo-preview {
+    position: relative;
+
+    display: inline-block;
+
+    margin-bottom: 10px;
+}
+
+.photo-preview[hidden] {
+    display: none;
+}
+
+.photo-preview img {
+    display: block;
+
+    max-height: 110px;
+    max-width: 100%;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.photo-remove {
+    position: absolute;
+
+    top: -8px;
+    right: -8px;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    font-size: 13px;
+
+    background: #6d4aff;
 }
 
 /* EXTRA BUTTONS */
@@ -227,10 +321,7 @@ button:hover {
 
     gap: 10px;
 
-    padding: 10px;
-}
-
-.notice {
+    padding: 10px;.notice {
     text-align: center;
 
     color: #77728d;
@@ -242,11 +333,11 @@ button:hover {
 
 /* PHONE */
 
- @media (max-width: 600px) {
+@Media (max-width: 600px) {
 
     body {
-        padding: 0; 
-    }
+        padding: 0;
+     }
 
     .app {
         min-height: 100vh;
@@ -260,3 +351,4 @@ button:hover {
     .extra-buttons {
         flex-wrap: wrap;
     }
+}}
