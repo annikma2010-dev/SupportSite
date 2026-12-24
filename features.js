@@ -1,0 +1,94 @@
+const app = document.querySelector(".app");
+app.dataset.tab = "chat";
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const el = id => document.getElementById(id);
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+    app.dataset.tab = b.dataset.tab;
+    document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x === b));
+});
+
+const fields = ["persona", "cName", "cText", "icon", "swear", "theme"];
+const saved = load("settings", {});
+function apply() {
+    document.body.dataset.theme = el("theme").value;
+    const icon = el("icon").value;
+    if (icon) el("avatar").textContent = icon;
+    else el("avatar").innerHTML = '<img src="avatar.png" alt="">';
+}
+fields.forEach(id => {
+    const f = el(id), key = f.type === "checkbox" ? "checked" : "value";
+    if (id in saved) f[key] = saved[id];
+    f.onchange = () => { saved[id] = f[key]; save("settings", saved); apply(); };
+});
+apply();
+function getSettings() {
+    return { persona: el("persona").value, name: el("cName").value, text: el("cText").value, swear: el("swear").checked };
+}
+
+function quick(text) { userText.value = text; sendMessage(); }
+
+function addActions(message, text) {
+    const row = document.createElement("div");
+    row.className = "actions";
+    const add = (label, fn) => {
+        const b = document.createElement("button");
+        b.textContent = label; b.onclick = fn; row.append(b);
+    };
+    add("Объясни попроще", () => quick("Объясни попроще"));
+    add("⭐ В избранное", () => { const f = load("favs", []); f.push(text); save("favs", f); render(); });
+    message.append(row);
+}
+
+function mood(m) {
+    const list = load("moods", []);
+    list.push(new Date().toLocaleDateString("ru-RU", { weekday: "short" }) + " " + m);
+    save("moods", list.slice(-7)); render();
+}
+
+function addRem() {
+    const text = el("remText").value.trim(), time = el("remTime").value;
+    if (!text || !time) return;
+    save("rems", [...load("rems", []), { text, time }]);
+    el("remText").value = ""; render();
+}
+setInterval(() => {
+    const d = new Date(), now = d.toTimeString().slice(0, 5), day = d.toDateString();
+    const list = load("rems", []);
+    for (const r of list) {
+        if (r.time === now && r.done !== day) { r.done = day; save("rems", list); alert("Напоминаю: " + r.text); }
+    }
+}, 15000);
+
+function listInto(id, key, label) {
+    el(id).replaceChildren(...load(key, []).map((item, i) => {
+        const b = document.createElement("button");
+        b.textContent = label(item) + "  ✕";
+        b.title = "Удалить";
+        b.onclick = () => { const l = load(key, []); l.splice(i, 1); save(key, l); render(); };
+        return b;
+    }));
+}
+function render() {
+    el("moods").textContent = load("moods", []).join(" · ");
+    listInto("rems", "rems", r => r.time + " " + r.text);
+    listInto("favs", "favs", t => t.slice(0, 120));
+}
+render();
+
+let tick = null;
+function timer() {
+    if (tick) { clearInterval(tick); tick = null; el("clock").textContent = "25:00"; el("timerBtn").textContent = "Старт"; return; }
+    const end = Date.now() + 25 * 60 * 1000;
+    el("timerBtn").textContent = "Стоп";
+    tick = setInterval(() => {
+        const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+        el("clock").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+        if (!s) { timer(); alert("Отдохни 5 минут"); }
+    }, 500);
+}
+
+if (new Date().getDay() === 5) {
+    document.querySelector(".chat .bubble").textContent = "Ура, пятница! 🎉 Неделя позади. Как ты?";
+}

@@ -129,7 +129,7 @@ body {
 }
 
 .user .bubble {
-    background: #6d4aff;
+    background: var(--a);
     border-bottom-right-radius: 5px;
 }
 
@@ -245,7 +245,7 @@ button:hover {
 
 button:focus-visible,
 textarea:focus-visible {
-    outline: 2px solid #7959ff;
+    outline: 2px solid var(--a);
     outline-offset: 2px;
 }
 
@@ -256,17 +256,17 @@ button:disabled {
 }
 
 button.active {
-    background: #6d4aff;
+    background: var(--a);
 }
 
 .send-button {
     flex: 1;
 
-    background: #6d4aff;
+    background: var(--a);
 }
 
 .send-button:hover {
-    background: #7959ff;
+    background: var(--a);
 }
 
 /* PHOTO PREVIEW */
@@ -309,7 +309,7 @@ button.active {
 
     font-size: 13px;
 
-    background: #6d4aff;
+    background: var(--a);
 }
 
 /* EXTRA BUTTONS */
@@ -321,7 +321,10 @@ button.active {
 
     gap: 10px;
 
-    padding: 10px;.notice {
+    padding: 10px;
+}
+
+.notice {
     text-align: center;
 
     color: #77728d;
@@ -351,4 +354,4 @@ button.active {
     .extra-buttons {
         flex-wrap: wrap;
     }
-}}
+}

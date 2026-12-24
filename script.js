@@ -43,6 +43,7 @@ function addMessage(text, sender, imageUrl) {
 
     message.appendChild(name);
     message.appendChild(bubble);
+    if (sender === "friday") addActions(message, text);
     chat.appendChild(message);
 
     chat.scrollTop = chat.scrollHeight;
@@ -51,7 +52,7 @@ function addMessage(text, sender, imageUrl) {
 function setBusy(value) {
     busy = value;
     sendButton.disabled = value;
-    typing.style.display = value ? "block" : "none";
+    typing.style.display = value ? "flex" : "none";
 
     if (value) {
         chat.scrollTop = chat.scrollHeight;
@@ -72,7 +73,7 @@ async function sendMessage() {
     }
 
     if (text === "" && photo) {
-        text = "Реши задачу с фото. Объясни решение по шагам.";
+        text = "Реши задачу с фото.";
     }
 
     addMessage(text, "user", photo);
@@ -98,7 +99,8 @@ async function sendMessage() {
 
             body: JSON.stringify({
                 messages: conversation,
-                image: photo
+                image: photo,
+                settings: getSettings()
             })
         });
 

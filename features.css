@@ -1,0 +1,17 @@
+:root{--a:#6d4aff}
+body[data-theme=pink]{--a:#d6246e;background:#3a0c26}
+body[data-theme=blue]{--a:#2563eb;background:#0b1730}
+.avatar{overflow:hidden}.avatar img{width:100%;height:100%}
+.typing{gap:8px;align-items:center}
+.typing i{width:18px;height:18px;border-radius:50%;border:4px dotted #aaa4c5;animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.quick,.row,nav{display:flex;gap:8px;padding:8px 15px}.quick button,nav button{flex:1}
+nav button.active{background:var(--a)}
+.panel{display:none;flex:1;padding:15px;flex-direction:column;gap:10px}
+.panel h2{font-size:17px;margin:8px 0 0}.panel .row{padding:0;flex-wrap:wrap}
+.panel input:not([type=checkbox]),select{font:inherit;padding:12px;border:0;border-radius:12px;background:#2a2740;color:#fff}
+#clock{font-size:52px;text-align:center}
+.app[data-tab=tools] #tools,.app[data-tab=settings] #settings{display:flex}
+.app:not([data-tab=chat]) :is(.chat-only,.chat,#typing){display:none!important}
+.actions{display:flex;gap:6px;margin-top:6px}.actions button{font-size:13px;padding:8px 10px}
+.help{text-align:center;font-size:11px;color:#aaa4c5;margin:6px}.help a{color:#fff}

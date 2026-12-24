@@ -7,14 +7,26 @@
     <title>Пятница AI ❤️</title>
 
     <link rel="stylesheet" href="style.css">
+<style>
+#splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#aa1c64,#600838);color:#fff;font:700 34px system-ui,sans-serif;animation:hide .6s 4.4s forwards}
+#splash svg{width:100%;max-width:520px;filter:drop-shadow(0 0 14px #ff1487)}
+.a,.b{animation:flow 1.8s linear infinite}.b{animation-duration:2.4s}
+@keyframes flow{to{transform:translateX(400px)}}
+@keyframes hide{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.a,.b{animation:none}}
+</style>
+<link rel="icon" href="avatar.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="features.css">
 </head>
 
 <body>
+<div id="splash"><svg viewBox="0 0 400 300" fill="none" stroke-linecap="round" aria-hidden="true"><g class="a"><path d="M-400 160 C-320 160 -280 70 -200 70 S-80 160 0 160 C80 160 120 70 200 70 S320 160 400 160 C480 160 520 70 600 70 S720 160 800 160" stroke="#ff1487" stroke-width="30"/><path d="M-400 160 C-320 160 -280 70 -200 70 S-80 160 0 160 C80 160 120 70 200 70 S320 160 400 160 C480 160 520 70 600 70 S720 160 800 160" stroke="#ff8ac6" stroke-width="6" transform="translate(0 -7)"/></g><g class="b"><path d="M-400 260 C-320 260 -280 170 -200 170 S-80 260 0 260 C80 260 120 170 200 170 S320 260 400 260 C480 260 520 170 600 170 S720 260 800 260" stroke="#ff1487" stroke-width="30"/><path d="M-400 260 C-320 260 -280 170 -200 170 S-80 260 0 260 C80 260 120 170 200 170 S320 260 400 260 C480 260 520 170 600 170 S720 260 800 260" stroke="#ff8ac6" stroke-width="6" transform="translate(0 -7)"/></g></svg><div>Пятница AI</div></div>
+
 
     <main class="app">
 
         <header class="header">
-            <div class="avatar" aria-hidden="true">❤️</div>
+            <div class="avatar" id="avatar" aria-hidden="true"><img src="avatar.png" alt=""></div>
 
             <div>
                 <h1>Пятница AI</h1>
@@ -22,7 +34,8 @@
             </div>
         </header>
 
-        <section id="chat" class="chat" aria-live="polite">
+        <div class="quick chat-only"><button type="button" onclick="quick('Помоги с задачей')">Помоги с задачей</button><button type="button" onclick="quick('Просто поболтаем')">Просто поболтать</button></div>
+<section id="chat" class="chat" aria-live="polite">
 
             <div class="message friday">
                 <div class="message-name">
@@ -39,10 +52,10 @@
         </section>
 
         <div id="typing" class="typing" role="status">
-            Пятница печатает<span class="dots"><span>.</span><span>.</span><span>.</span></span>
+            <i></i>Размышление
         </div>
 
-        <section class="input-area">
+        <section class="input-area chat-only">
 
             <div id="photoPreview" class="photo-preview" hidden>
                 <img id="photoPreviewImg" alt="Выбранное фото">
@@ -105,7 +118,7 @@
 
         </section>
 
-        <div class="extra-buttons">
+        <div class="extra-buttons chat-only">
 
             <button type="button" onclick="readLastAnswer()">
                 🔊 Прочитать ответ
@@ -117,7 +130,20 @@
 
         </div>
 
-        <p class="notice">
+        <section id="tools" class="panel">
+<h2>Дневник настроения</h2><div class="row"><button onclick="mood('😄')">😄 Супер</button><button onclick="mood('🙂')">🙂 Норм</button><button onclick="mood('😔')">😔 Грустно</button></div><p id="moods"></p>
+<h2>Таймер учёбы</h2><div id="clock">25:00</div><button id="timerBtn" onclick="timer()">Старт</button>
+<h2>Напоминания</h2><div class="row"><input id="remText" placeholder="Что напомнить" aria-label="Что напомнить"><input id="remTime" type="time" aria-label="Время"><button onclick="addRem()">+</button></div><small>Срабатывают, пока сайт открыт.</small><div id="rems"></div>
+<h2>Избранное</h2><div id="favs"></div></section>
+<section id="settings" class="panel">
+<h2>Характер</h2><select id="persona"><option value="friend">Подружка</option><option value="tutor">Строгий репетитор</option><option value="listener">Спокойный слушатель</option><option value="custom">Свой</option></select>
+<input id="cName" placeholder="Имя своего персонажа" maxlength="30"><textarea id="cText" rows="3" placeholder="Какой у него характер" maxlength="300"></textarea>
+<select id="icon" aria-label="Иконка"><option value="">Розовые линии</option><option>❤️</option><option>🌙</option><option>🐱</option><option>⭐</option><option>🌸</option></select>
+<label><input type="checkbox" id="swear"> Подружке можно материться (без обзывательств)</label>
+<h2>Тема</h2><select id="theme"><option value="">Фиолетовая</option><option value="pink">Розовая</option><option value="blue">Синяя</option></select></section>
+<p class="help">Если грозит опасность: <a href="tel:112">112</a>. Детский телефон доверия: <a href="tel:88002000122">8-800-2000-122</a></p>
+<nav><button data-tab="chat" class="active">💬 Чат</button><button data-tab="tools">🧰 Помощники</button><button data-tab="settings">⚙️ Настройки</button></nav>
+<p class="notice chat-only">
             Пятница — виртуальный помощник.
             Она не заменяет специалистов, она может только выслушать.
             Голосовой ввод обрабатывает твой браузер, а текст и фото
@@ -127,6 +153,7 @@
     </main>
 
     <script src="script.js"></script>
+<script src="features.js"></script>
 
 </body>
 </html>
