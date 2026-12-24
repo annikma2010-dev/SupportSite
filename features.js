@@ -4,9 +4,10 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const el = id => document.getElementById(id);
 
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+document.querySelectorAll("button[data-tab]").forEach(b => b.onclick = () => {
     app.dataset.tab = b.dataset.tab;
-    document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x === b));
+    app.classList.remove("menu-open");
+    document.querySelectorAll("button[data-tab]").forEach(x => x.classList.toggle("active", x === b));
 });
 
 const fields = ["persona", "cName", "cText", "icon", "swear", "theme"];
@@ -140,3 +141,76 @@ function listChats() {
     }));
 }
 listChats();
+
+/* Каникулы */
+const dayStart = v => new Date(v + "T00:00:00");
+const DEFAULTS = [
+    ["Осенние", "2026-10-26", "2026-11-03"],
+    ["Зимние", "2026-12-31", "2027-01-10"],
+    ["Весенние", "2027-03-27", "2027-04-04"],
+    ["Летние", "2027-05-27", "2027-08-31"]
+];
+let holidays = load("holidays", DEFAULTS);
+function holiday() {
+    const today = new Date().setHours(0, 0, 0, 0);
+    const next = holidays.filter(h => h[1] && h[2] && dayStart(h[2]) >= today)
+        .sort((x, y) => x[1].localeCompare(y[1]))[0];
+    if (!next) {
+        el("hName").textContent = "Каникулы";
+        el("days").textContent = "📅";
+        el("daysText").textContent = "Впиши новые даты ниже";
+        return;
+    }
+    const left = Math.round((dayStart(next[1]) - today) / 86400000);
+    el("hName").textContent = next[0] + " каникулы";
+    el("days").textContent = left > 0 ? left : "🎉";
+    el("daysText").textContent = left > 0 ? "дней осталось" : "Уже идут, отдыхай!";
+}
+el("hList").replaceChildren(...holidays.map((h, i) => {
+    const row = document.createElement("div");
+    row.className = "hrow";
+    row.append(h[0]);
+    for (const k of [1, 2]) {
+        const input = document.createElement("input");
+        input.type = "date";
+        input.value = h[k];
+        input.setAttribute("aria-label", h[0] + (k === 1 ? ": начало" : ": конец"));
+        input.onchange = () => { holidays[i][k] = input.value; save("holidays", holidays); holiday(); };
+        row.append(input);
+    }
+    return row;
+}));
+holiday();
+setInterval(holiday, 60000);
+
+/* Шар */
+const answers = ["Да!", "Скорее да", "Звёзды за", "Спроси позже", "Пока туманно", "Вряд ли", "Нет", "Всё в твоих руках"];
+function shake() {
+    el("fortune").textContent = "…";
+    el("orb").classList.add("shake");
+    setTimeout(() => {
+        el("orb").classList.remove("shake");
+        el("fortune").textContent = answers[Math.floor(Math.random() * answers.length)];
+    }, 900);
+}
+
+/* Письма */
+function addLetter() {
+    const text = el("letterText").value.trim(), date = el("letterDate").value;
+    if (!text || !date || dayStart(date) <= new Date()) return alert("Напиши письмо и выбери дату в будущем.");
+    save("letters", [...load("letters", []), { text, date }]);
+    el("letterText").value = "";
+    listLetters();
+}
+function listLetters() {
+    el("letters").replaceChildren(...load("letters", []).map(l => {
+        const p = document.createElement("p");
+        const day = dayStart(l.date).toLocaleDateString("ru-RU");
+        p.textContent = dayStart(l.date) <= new Date() ? "📬 " + day + ": " + l.text : "🔒 Откроется " + day;
+        return p;
+    }));
+}
+listLetters();
+setInterval(listLetters, 60000);
+
+function toggleMenu() { app.classList.toggle("menu-open"); }

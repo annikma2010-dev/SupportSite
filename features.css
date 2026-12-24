@@ -11,7 +11,7 @@ nav button.active{background:var(--a)}
 .panel h2{font-size:17px;margin:8px 0 0}.panel .row{padding:0;flex-wrap:wrap}
 .panel input:not([type=checkbox]),select{font:inherit;padding:12px;border:0;border-radius:12px;background:#2a2740;color:#fff}
 #clock{font-size:52px;text-align:center}
-.app[data-tab=chats] #chats,.app[data-tab=tools] #tools,.app[data-tab=settings] #settings{display:flex}
+.app[data-tab=chats] #chats,.app[data-tab=holiday] #holiday,.app[data-tab=ball] #ball,.app[data-tab=tools] #tools,.app[data-tab=settings] #settings{display:flex}
 .app:not([data-tab=chat]) :is(.chat-only,.chat,#typing){display:none!important}
 .actions{display:flex;gap:6px;margin-top:6px}.actions button{font-size:13px;padding:8px 10px}
 .help{text-align:center;font-size:11px;color:#aaa4c5;margin:6px}.help a{color:#fff}
@@ -34,3 +34,23 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 nav{justify-content:space-around;padding:4px 20px 10px}
 nav button{flex:0 0 66px;background:none;color:#8d89a3;border-radius:24px;padding:10px}
 nav button.active{background:#2d2a40;color:#fff}
+#chatsBtn{width:44px;height:44px;padding:10px;flex:none;border-radius:50%}#chatsBtn svg{width:24px;height:24px}
+#chatsBtn.active{background:var(--a)}
+nav{padding:4px 8px 10px}nav button{flex-basis:60px}
+.center{text-align:center;align-items:center}.big{font-size:110px;font-weight:700}
+#orb{font-size:120px;background:none;line-height:1.2}#fortune{font-size:26px;font-weight:700}
+.shake{animation:shake .3s 3}@keyframes shake{25%{transform:translateX(-14px) rotate(-8deg)}75%{transform:translateX(14px) rotate(8deg)}}
+#letters p{white-space:pre-wrap;margin:6px 0}
+.avatar{flex:none}
+/* боковое меню */
+.app{position:relative}
+#menu{position:absolute;inset:0 auto 0 0;width:80%;max-width:320px;z-index:20;display:flex;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:#1c1a2e;transform:translateX(-101%);visibility:hidden;transition:.25s}
+#menu .panel-list{flex:1;min-height:0;overflow-y:auto}
+#menu [data-tab] svg{width:20px;height:20px;vertical-align:middle;margin-right:6px}
+#menu [data-tab].active{background:var(--a)}
+#shade{position:absolute;inset:0;z-index:19;background:#0008;display:none}
+.menu-open #menu{transform:none;visibility:visible}.menu-open #shade{display:block}
+#hList{width:100%}.hrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;text-align:left}
+.hrow input{min-width:0;width:100%}
+.hrow{font-weight:700}.hrow input:first-of-type{grid-column:1}
+.big{font-size:90px}
