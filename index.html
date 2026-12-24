@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Пятница AI ❤️</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Пятница">
+<meta name="theme-color" content="#17152b">
+<meta property="og:title" content="Пятница AI">
+<meta property="og:description" content="Твой доброжелательный помощник">
+<meta property="og:url" content="https://supportsite.tatnet.app/">
+<meta property="og:image" content="https://supportsite.tatnet.app/avatar.png">
 
     <link rel="stylesheet" href="style.css">
 <style>
@@ -134,6 +142,9 @@
 <h2>Дневник настроения</h2><div class="row"><button onclick="mood('😄')">😄 Супер</button><button onclick="mood('🙂')">🙂 Норм</button><button onclick="mood('😔')">😔 Грустно</button></div><p id="moods"></p>
 <h2>Таймер учёбы</h2><div id="clock">25:00</div><button id="timerBtn" onclick="timer()">Старт</button>
 <h2>Напоминания</h2><div class="row"><input id="remText" placeholder="Что напомнить" aria-label="Что напомнить"><input id="remTime" type="time" aria-label="Время"><button onclick="addRem()">+</button></div><small>Срабатывают, пока сайт открыт.</small><div id="rems"></div>
+<h2>🏒 Хоккейный уголок</h2>
+<a class="link" href="https://news.sportbox.ru/Vidy_sporta/Hokkej/KHL/traktor" target="_blank" rel="noopener">Матчи и новости «Трактора»</a>
+<button onclick="document.querySelector('nav [data-tab=chat]').click(); quick('Давай поболтаем про Трактор')">Поболтать про «Трактор»</button>
 <h2>Избранное</h2><div id="favs"></div></section>
 <section id="chats" class="panel"><button onclick="newChat()">➕ Новый чат</button><div id="chatList" class="panel-list"></div></section>
 <section id="settings" class="panel">

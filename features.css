@@ -17,3 +17,4 @@ nav button.active{background:var(--a)}
 .help{text-align:center;font-size:11px;color:#aaa4c5;margin:6px}.help a{color:#fff}
 nav button{font-size:13px;padding:10px 4px}
 .panel-list{display:flex;flex-direction:column;gap:8px}.panel-list div{display:flex;gap:6px}.panel-list div button:first-child{flex:1;text-align:left}
+.link{color:#fff;text-align:center;padding:12px;border-radius:12px;background:var(--a)}

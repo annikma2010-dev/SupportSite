@@ -34,7 +34,7 @@ app.get("/script.js", (req, res) => {
     res.sendFile(path.join(siteDir, "script.js"));
 });
 
-for (const f of ["features.js", "features.css", "avatar.png", "apple-touch-icon.png"]) {
+for (const f of ["features.js", "features.css", "avatar.png", "apple-touch-icon.png", "manifest.json"]) {
     app.get("/" + f, (req, res) => res.sendFile(path.join(siteDir, f)));
 }
 
