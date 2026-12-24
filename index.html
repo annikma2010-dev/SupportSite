@@ -124,8 +124,8 @@
                 🔊 Прочитать ответ
             </button>
 
-            <button type="button" onclick="clearChat()">
-                🗑️ Очистить чат
+            <button type="button" onclick="newChat()">
+                ➕ Новый чат
             </button>
 
         </div>
@@ -135,6 +135,7 @@
 <h2>Таймер учёбы</h2><div id="clock">25:00</div><button id="timerBtn" onclick="timer()">Старт</button>
 <h2>Напоминания</h2><div class="row"><input id="remText" placeholder="Что напомнить" aria-label="Что напомнить"><input id="remTime" type="time" aria-label="Время"><button onclick="addRem()">+</button></div><small>Срабатывают, пока сайт открыт.</small><div id="rems"></div>
 <h2>Избранное</h2><div id="favs"></div></section>
+<section id="chats" class="panel"><button onclick="newChat()">➕ Новый чат</button><div id="chatList" class="panel-list"></div></section>
 <section id="settings" class="panel">
 <h2>Характер</h2><select id="persona"><option value="friend">Подружка</option><option value="tutor">Строгий репетитор</option><option value="listener">Спокойный слушатель</option><option value="custom">Свой</option></select>
 <input id="cName" placeholder="Имя своего персонажа" maxlength="30"><textarea id="cText" rows="3" placeholder="Какой у него характер" maxlength="300"></textarea>
@@ -142,7 +143,7 @@
 <label><input type="checkbox" id="swear"> Подружке можно материться (без обзывательств)</label>
 <h2>Тема</h2><select id="theme"><option value="">Фиолетовая</option><option value="pink">Розовая</option><option value="blue">Синяя</option></select></section>
 <p class="help">Если грозит опасность: <a href="tel:112">112</a>. Детский телефон доверия: <a href="tel:88002000122">8-800-2000-122</a></p>
-<nav><button data-tab="chat" class="active">💬 Чат</button><button data-tab="tools">🧰 Помощники</button><button data-tab="settings">⚙️ Настройки</button></nav>
+<nav><button data-tab="chat" class="active">💬 Чат</button><button data-tab="chats">🗂 Чаты</button><button data-tab="tools">🧰 Помощники</button><button data-tab="settings">⚙️ Настройки</button></nav>
 <p class="notice chat-only">
             Пятница — виртуальный помощник.
             Она не заменяет специалистов, она может только выслушать.

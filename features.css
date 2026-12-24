@@ -11,7 +11,9 @@ nav button.active{background:var(--a)}
 .panel h2{font-size:17px;margin:8px 0 0}.panel .row{padding:0;flex-wrap:wrap}
 .panel input:not([type=checkbox]),select{font:inherit;padding:12px;border:0;border-radius:12px;background:#2a2740;color:#fff}
 #clock{font-size:52px;text-align:center}
-.app[data-tab=tools] #tools,.app[data-tab=settings] #settings{display:flex}
+.app[data-tab=chats] #chats,.app[data-tab=tools] #tools,.app[data-tab=settings] #settings{display:flex}
 .app:not([data-tab=chat]) :is(.chat-only,.chat,#typing){display:none!important}
 .actions{display:flex;gap:6px;margin-top:6px}.actions button{font-size:13px;padding:8px 10px}
 .help{text-align:center;font-size:11px;color:#aaa4c5;margin:6px}.help a{color:#fff}
+nav button{font-size:13px;padding:10px 4px}
+.panel-list{display:flex;flex-direction:column;gap:8px}.panel-list div{display:flex;gap:6px}.panel-list div button:first-child{flex:1;text-align:left}

@@ -92,3 +92,51 @@ function timer() {
 if (new Date().getDay() === 5) {
     document.querySelector(".chat .bubble").textContent = "Ура, пятница! 🎉 Неделя позади. Как ты?";
 }
+
+/* История чатов: хранится в этом браузере, без фото */
+const greeting = chat.innerHTML;
+let chatId = String(Date.now());
+
+new MutationObserver(() => {
+    if (!conversation.length) return;
+    const all = load("chats", []);
+    const item = { id: chatId, title: conversation[0].content.slice(0, 40), messages: conversation };
+    const i = all.findIndex(c => c.id === chatId);
+    if (i < 0) all.unshift(item); else all[i] = item;
+    save("chats", all.slice(0, 50));
+    listChats();
+}).observe(chat, { childList: true });
+
+function showChat(id, messages) {
+    if (busy) return;
+    clearChat();
+    chatId = id;
+    chat.innerHTML = greeting;
+    for (const m of messages) addMessage(m.content, m.role === "user" ? "user" : "friday");
+    conversation = [...messages];
+    lastAnswer = messages.filter(m => m.role === "assistant").pop()?.content || "";
+    document.querySelector('nav [data-tab="chat"]').click();
+}
+
+function newChat() { showChat(String(Date.now()), []); }
+
+function listChats() {
+    el("chatList").replaceChildren(...load("chats", []).map(c => {
+        const row = document.createElement("div");
+        const open = document.createElement("button");
+        const del = document.createElement("button");
+        open.textContent = c.title;
+        open.onclick = () => showChat(c.id, c.messages);
+        del.textContent = "🗑️";
+        del.setAttribute("aria-label", "Удалить чат");
+        del.onclick = () => {
+            if (busy || !confirm("Удалить этот чат?")) return;
+            save("chats", load("chats", []).filter(x => x.id !== c.id));
+            if (c.id === chatId) { clearChat(); chat.innerHTML = greeting; chatId = String(Date.now()); }
+            listChats();
+        };
+        row.append(open, del);
+        return row;
+    }));
+}
+listChats();
