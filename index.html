@@ -105,11 +105,12 @@
 <a class="link" href="https://news.sportbox.ru/Vidy_sporta/Hokkej/KHL/traktor" target="_blank" rel="noopener">Матчи и новости «Трактора»</a>
 <button onclick="document.querySelector('nav [data-tab=chat]').click(); quick('Давай поболтаем про Трактор')">Поболтать про «Трактор»</button>
 <h2>💌 Письмо себе в будущее</h2><textarea id="letterText" rows="3" placeholder="Привет, будущая я…" aria-label="Письмо"></textarea><label>Открыть <input type="date" id="letterDate"></label><button onclick="addLetter()">Запечатать</button><div id="letters"></div>
+<h2>🥅 Хоккейный тест</h2><div id="quiz"></div>
 <h2>Избранное</h2><div id="favs"></div></section>
 <section id="holiday" class="panel center"><h2 id="hName">До каникул</h2><div id="days" class="big"></div><p id="daysText"></p><p>Даты можно поменять, если в твоей школе другие</p><div id="hList"></div></section>
 <section id="ball" class="panel center"><h2>Шар предсказаний</h2><p>Задумай вопрос и нажми на шар</p><button type="button" id="orb" onclick="shake()">🔮</button><p id="fortune" role="status"></p></section>
 <section id="settings" class="panel">
-<h2>Характер</h2><select id="persona"><option value="friend">Подружка</option><option value="tutor">Строгий репетитор</option><option value="listener">Спокойный слушатель</option><option value="custom">Свой</option></select>
+<h2>Характер</h2><select id="persona"><option value="friend">Подружка</option><option value="bold">Дерзкая подруга</option><option value="tutor">Строгий репетитор</option><option value="listener">Спокойный слушатель</option><option value="cobbler">Сапожница (мат, 18+)</option><option value="custom">Свой</option></select>
 <input id="cName" placeholder="Имя своего персонажа" maxlength="30"><textarea id="cText" rows="3" placeholder="Какой у него характер" maxlength="300"></textarea>
 <select id="icon" aria-label="Иконка"><option value="">Розовые линии</option><option>❤️</option><option>🌙</option><option>🐱</option><option>⭐</option><option>🌸</option></select>
 <label><input type="checkbox" id="swear"> Подружке можно материться (без обзывательств)</label>

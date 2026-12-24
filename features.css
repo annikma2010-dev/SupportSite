@@ -54,3 +54,6 @@ nav{padding:4px 8px 10px}nav button{flex-basis:60px}
 .hrow input{min-width:0;width:100%}
 .hrow{font-weight:700}.hrow input:first-of-type{grid-column:1}
 .big{font-size:90px}
+.panel>*{flex-shrink:0}
+.panel textarea{min-height:110px;line-height:1.4;resize:vertical}
+#quiz{display:flex;flex-direction:column;gap:8px}
