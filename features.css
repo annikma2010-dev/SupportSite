@@ -18,3 +18,19 @@ nav button.active{background:var(--a)}
 nav button{font-size:13px;padding:10px 4px}
 .panel-list{display:flex;flex-direction:column;gap:8px}.panel-list div{display:flex;gap:6px}.panel-list div button:first-child{flex:1;text-align:left}
 .link{color:#fff;text-align:center;padding:12px;border-radius:12px;background:var(--a)}
+/* нижняя панель */
+body{padding:0;min-height:100dvh;height:100dvh;align-items:stretch}
+.app{min-height:0;height:100%;border:0;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.chat,.panel{min-height:0;overflow-y:auto}
+.header,.quick,.input-area,.help,nav{flex:none}
+.input-area{border:0;padding:8px 12px}
+.bar{display:flex;align-items:center;gap:6px;padding:6px;border-radius:32px;background:#232135;border:1px solid #47435f}
+.bar textarea{flex:1;min-width:0;background:none;padding:10px 4px;outline:none}
+.bar button{flex:none;width:44px;height:44px;padding:10px;border-radius:50%}
+.bar .send-button{background:#fff;color:#17152b}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar svg,nav svg{width:24px;height:24px;display:block;margin:auto}
+#splash svg{stroke-width:initial}
+nav{justify-content:space-around;padding:4px 20px 10px}
+nav button{flex:0 0 66px;background:none;color:#8d89a3;border-radius:24px;padding:10px}
+nav button.active{background:#2d2a40;color:#fff}

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Пятница AI ❤️</title>
 <link rel="manifest" href="manifest.json">
@@ -54,7 +54,7 @@
 
 Расскажи, что произошло, и я постараюсь тебя поддержать.
 
-Ещё я могу помочь с задачами по математике и физике: нажми 📷 и пришли фото условия.</div>
+Ещё я могу помочь с задачами по математике и физике: нажми + и пришли фото условия.</div>
             </div>
 
         </section>
@@ -77,47 +77,17 @@
                 >✕</button>
             </div>
 
-            <textarea
+            <div class="bar">
+<button type="button" id="photoButton" onclick="choosePhoto()" aria-label="Добавить фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<textarea
                 id="userText"
-                placeholder="Напиши сообщение..."
-                rows="2"
+                placeholder="Спросите Пятницу"
+                rows="1"
                 aria-label="Сообщение"
             ></textarea>
-
-            <div class="buttons">
-
-                <button
-                    type="button"
-                    id="photoButton"
-                    onclick="choosePhoto()"
-                    title="Прикрепить фото задачи"
-                    aria-label="Прикрепить фото задачи"
-                >
-                    📷
-                </button>
-
-                <button
-                    type="button"
-                    id="voiceButton"
-                    onclick="startVoice()"
-                    title="Голосовой ввод"
-                    aria-label="Голосовой ввод"
-                >
-                    🎤
-                </button>
-
-                <button
-                    type="button"
-                    id="sendButton"
-                    onclick="sendMessage()"
-                    class="send-button"
-                >
-                    Отправить
-                </button>
-
-            </div>
-
-            <input
+<button type="button" id="sendButton" onclick="sendMessage()" class="send-button" aria-label="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</div>
+<input
                 type="file"
                 id="photoInput"
                 accept="image/*"
@@ -125,18 +95,6 @@
             >
 
         </section>
-
-        <div class="extra-buttons chat-only">
-
-            <button type="button" onclick="readLastAnswer()">
-                🔊 Прочитать ответ
-            </button>
-
-            <button type="button" onclick="newChat()">
-                ➕ Новый чат
-            </button>
-
-        </div>
 
         <section id="tools" class="panel">
 <h2>Дневник настроения</h2><div class="row"><button onclick="mood('😄')">😄 Супер</button><button onclick="mood('🙂')">🙂 Норм</button><button onclick="mood('😔')">😔 Грустно</button></div><p id="moods"></p>
@@ -152,15 +110,15 @@
 <input id="cName" placeholder="Имя своего персонажа" maxlength="30"><textarea id="cText" rows="3" placeholder="Какой у него характер" maxlength="300"></textarea>
 <select id="icon" aria-label="Иконка"><option value="">Розовые линии</option><option>❤️</option><option>🌙</option><option>🐱</option><option>⭐</option><option>🌸</option></select>
 <label><input type="checkbox" id="swear"> Подружке можно материться (без обзывательств)</label>
-<h2>Тема</h2><select id="theme"><option value="">Фиолетовая</option><option value="pink">Розовая</option><option value="blue">Синяя</option></select></section>
-<p class="help">Если грозит опасность: <a href="tel:112">112</a>. Детский телефон доверия: <a href="tel:88002000122">8-800-2000-122</a></p>
-<nav><button data-tab="chat" class="active">💬 Чат</button><button data-tab="chats">🗂 Чаты</button><button data-tab="tools">🧰 Помощники</button><button data-tab="settings">⚙️ Настройки</button></nav>
-<p class="notice chat-only">
+<h2>Тема</h2><select id="theme"><option value="">Фиолетовая</option><option value="pink">Розовая</option><option value="blue">Синяя</option></select><p class="notice">
             Пятница — виртуальный помощник.
             Она не заменяет специалистов, она может только выслушать.
-            Голосовой ввод обрабатывает твой браузер, а текст и фото
+            Текст и фото
             отправляются в GigaChat, чтобы получить ответ.
-        </p>
+        </p></section>
+<p class="help">Если грозит опасность: <a href="tel:112">112</a>. Детский телефон доверия: <a href="tel:88002000122">8-800-2000-122</a></p>
+<nav><button data-tab="chat" class="active" aria-label="Чат" title="Чат"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.500C4 6.500 6 5 8.200 5c1.700 0 3 1 3.800 2.300C12.800 6 14.100 5 15.800 5 18 5 20 6.500 20 9.500 20 15.400 12 20 12 20z"/></svg></button><button data-tab="chats" aria-label="Чаты" title="Чаты"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button><button data-tab="tools" aria-label="Помощник" title="Помощник"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg></button><button data-tab="settings" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.500v5M8 14.500v5"/></svg></button></nav>
+
 
     </main>
 
