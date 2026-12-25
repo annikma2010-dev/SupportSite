@@ -57,3 +57,20 @@ nav{padding:4px 8px 10px}nav button{flex-basis:60px}
 .panel>*{flex-shrink:0}
 .panel textarea{min-height:110px;line-height:1.4;resize:vertical}
 #quiz{display:flex;flex-direction:column;gap:8px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.games .on{background:var(--a)}
+.game{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;padding-top:10px}.game[hidden]{display:none}
+.toy{position:relative;width:260px;height:260px;flex:none;background:none;display:flex;align-items:center;justify-content:center;perspective:700px;overflow:visible}
+.toy:hover,.toy:active{background:none}
+.out{font-size:19px;font-weight:700;background:#fff6d8;color:#3a2a10;padding:14px 18px;border-radius:12px;position:relative;z-index:2;max-width:100%}
+#coinBody{width:150px;height:150px;position:relative;transform-style:preserve-3d}
+#coinBody b{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;color:#6b4200;background:radial-gradient(circle at 35% 30%,#fff3a6,#f4b820 55%,#b97e00);border:8px double #a86f00;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#coinBody b+b{transform:rotateX(180deg)}
+#hatBody{font-size:150px;display:block;line-height:1.2;position:relative}
+#note{position:absolute;font-size:80px;opacity:0;z-index:1}
+#slot{position:absolute;top:20px;width:220px;height:12px;border-radius:6px;background:#000;box-shadow:0 0 14px var(--a)}
+#ticketBody{position:absolute;top:32px;width:180px;padding:30px 0;background:#fff;color:#222;font-weight:700;border:3px dashed var(--a);border-radius:10px}
+#num{display:block;font-size:56px;font-style:normal}
+#left,#right{position:absolute;width:220px;fill:initial;filter:drop-shadow(0 8px 10px #0008)}
+#left path,#right path{stroke:#a86a1e;stroke-width:4}
+#left path,#right path{fill:#e8a94f}
+#crumbs i{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:3px;background:#f2bd6a;opacity:0}

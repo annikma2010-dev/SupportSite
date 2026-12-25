@@ -183,17 +183,6 @@ el("hList").replaceChildren(...holidays.map((h, i) => {
 holiday();
 setInterval(holiday, 60000);
 
-/* Шар */
-const answers = ["Да!", "Скорее да", "Звёзды за", "Спроси позже", "Пока туманно", "Вряд ли", "Нет", "Всё в твоих руках"];
-function shake() {
-    el("fortune").textContent = "…";
-    el("orb").classList.add("shake");
-    setTimeout(() => {
-        el("orb").classList.remove("shake");
-        el("fortune").textContent = answers[Math.floor(Math.random() * answers.length)];
-    }, 900);
-}
-
 /* Письма */
 function addLetter() {
     const text = el("letterText").value.trim(), date = el("letterDate").value;
@@ -283,3 +272,77 @@ function ask(note = "") {
     })));
 }
 el("quiz").replaceChildren(quizButton("Начать тест", startQuiz));
+
+/* Игры */
+const pick = list => list[Math.floor(Math.random() * list.length)];
+const TASKS = ["Напиши другу что-то доброе", "Сделай 10 приседаний", "Выпей стакан воды", "Убери пять вещей на места", "Включи любимую песню и потанцуй", "Обними кого-нибудь из своих", "Нарисуй смешного котика", "Отложи телефон на 15 минут", "Скажи себе комплимент", "Реши одну задачку", "Открой окно и подыши", "Вспомни три хороших события дня"];
+const LUCK = ["Повезёт! Но пару тем всё же повтори", "Попадётся то, что знаешь", "Удача рядом: выспись перед экзаменом", "Всё получится, читай задание дважды", "Повтори самую нелюбимую тему, и ты в дамках", "Отличный расклад: не волнуйся и дыши"];
+const COOKIES = ["Сегодня повезёт там, где не ждёшь", "Кто-то скоро тебя порадует", "Твоя шутка сегодня зайдёт", "Задача решится проще, чем кажется", "Впереди тёплый разговор", "Ты справляешься лучше, чем думаешь", "Скоро будет повод улыбнуться", "Вкусняшка уже рядом", "Хорошая новость на подходе", "Маленький шаг даст большой результат", "Сегодня твой день, не трать его зря", "Приятный сюрприз уже в пути", "Тебе напишет тот, о ком ты думаешь", "Всё сложится лучше, чем в плане", "Улыбнись: это заразно и вернётся", "Скоро найдётся то, что давно ищешь", "Твоя смелость окупится", "Кто-то тобой тихо гордится", "Отдых сегодня тоже дело", "Новая идея придёт в душе", "Добрый поступок вернётся вдвойне", "Удача любит твою настойчивость", "Впереди отличные выходные", "Ты услышишь нужную песню вовремя", "Не спорь с котом, он прав", "Скоро случится повод для торта", "Твой вопрос решится сам", "Сегодня поверь себе", "Старый друг вспомнит о тебе", "Мечта стала на шаг ближе", "Тебя ждёт тёплое слово", "Ошибка окажется полезной", "Всё, что нужно, уже при тебе", "Утро будет добрее, чем кажется", "Хорошие люди рядом", "Твоё терпение скоро наградят", "Пора сказать спасибо близкому", "Везение прячется в мелочах", "Ты кому-то очень нужен", "Скоро поймёшь то, что не давалось", "Любимая команда тебя порадует", "Сюрприз в кармане старой куртки не исключён", "Сегодня хорошо начинать новое", "Твой смех кому-то поднимет настроение", "Выдохни: ты многое успеваешь", "Нужный ответ придёт неожиданно", "Ждут приятные новости из дома", "Дорога приведёт к хорошему", "Твой талант заметят", "Маленькая радость найдёт тебя к вечеру", "Обнимашки сегодня особенно полезны", "Всё тревожное окажется меньше, чем казалось", "Скоро будет чем похвастаться", "Ты выбираешь правильно", "Погода в душе прояснится", "Вкусный ужин поднимет боевой дух", "Кто-то ждёт твоего сообщения", "Звёзды советуют выспаться", "Сделанное сегодня порадует завтра", "Твоя доброта не пропадёт зря", "Впереди знакомство с интересным человеком", "Шанс постучится дважды", "Сложное станет привычным", "Тебя ждёт маленькая победа", "Хорошее настроение уже загружается", "Скоро прозвучит приятный комплимент", "Не торопись: твоё не убежит", "День закончится лучше, чем начался", "Ты сильнее своей лени", "Любимое дело принесёт радость", "Семейный вечер запомнится", "Сегодня можно побаловать себя", "Твоя идея понравится другим", "Всё получится со второй попытки, а то и с первой", "Тепло вернётся туда, где его ждут", "Приключение ближе, чем диван", "Носки найдут свою пару", "Зарядка телефона и удачи будет полной", "Ты станешь причиной чьей-то улыбки", "Скоро весна в настроении", "Пятница на твоей стороне"];
+function game(id) {
+    document.querySelectorAll(".game").forEach(g => g.hidden = g.id !== "g-" + id);
+    document.querySelectorAll("[data-game]").forEach(b => b.classList.toggle("on", b.dataset.game === id));
+}
+game("coin");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const anim = (id, frames, ms, extra = {}) =>
+    el(id).animate(frames, { duration: still ? 1 : ms, fill: "forwards", easing: "cubic-bezier(.3,.7,.3,1)", ...extra });
+let turn = 0, playing = false;
+function play(id) {
+    if (playing) return;
+    playing = true;
+    el("out-" + id).textContent = "…";
+    let text, last;
+    if (id === "coin") {
+        const yes = Math.random() < 0.5, to = turn - (turn % 360) + 1800 + (yes ? 0 : 180);
+        last = anim("coinBody", [
+            { transform: `translateY(0) rotateX(${turn}deg)` },
+            { transform: `translateY(-170px) scale(1.25) rotateX(${(turn + to) / 2}deg)`, offset: 0.45 },
+            { transform: `translateY(0) rotateX(${to}deg)`, offset: 0.85 },
+            { transform: `translateY(-18px) rotateX(${to}deg)`, offset: 0.93 },
+            { transform: `translateY(0) rotateX(${to}deg)` }
+        ], 1800, { easing: "ease-in-out" });
+        turn = to;
+        text = yes ? "Да!" : "Нет!";
+    } else if (id === "hat") {
+        text = pick(TASKS);
+        el("note").getAnimations().forEach(a => a.cancel());
+        anim("hatBody", [0, -18, 16, -14, 12, -6, 0].map(d => ({ transform: `rotate(${d}deg)` })), 900);
+        last = anim("note", [
+            { transform: "translateY(60px) scale(.2) rotate(0)", opacity: 0 },
+            { transform: "translateY(-120px) scale(1.3) rotate(360deg)", opacity: 1, offset: 0.7 },
+            { transform: "translateY(-90px) scale(1) rotate(360deg)", opacity: 1 }
+        ], 900, { delay: still ? 0 : 800 });
+    } else if (id === "ticket") {
+        text = pick(LUCK);
+        el("num").textContent = 1 + Math.floor(Math.random() * 25);
+        last = anim("ticketBody", [
+            { transform: "translateY(-110%) rotateY(0)", clipPath: "inset(100% 0 0 0)" },
+            { transform: "translateY(0) rotateY(0)", clipPath: "inset(0 0 0 0)", offset: 0.55 },
+            { transform: "translateY(20px) rotateY(360deg) scale(1.15)", clipPath: "inset(0 0 0 0)", offset: 0.85 },
+            { transform: "translateY(10px) rotateY(360deg) scale(1)", clipPath: "inset(0 0 0 0)" }
+        ], 1800);
+    } else {
+        const today = new Date().toDateString(), saved = load("cookie", {});
+        text = saved.day === today ? saved.text : pick(COOKIES);
+        save("cookie", { day: today, text });
+        ["left", "right", "crumbs"].forEach(i => el(i).getAnimations().forEach(a => a.cancel()));
+        const shakes = [0, -10, 10, -12, 12, 0].map(d => ({ transform: `rotate(${d}deg)` }));
+        anim("left", shakes, 600);
+        anim("right", shakes, 600).onfinish = () => {
+            anim("left", [{ transform: "none" }, { transform: "translate(-60px,35px) rotate(-35deg)" }], 600);
+            anim("right", [{ transform: "none" }, { transform: "translate(60px,35px) rotate(35deg)" }], 600);
+        };
+        el("crumbs").replaceChildren(...Array.from({ length: 18 }, () => document.createElement("i")));
+        el("crumbs").querySelectorAll("i").forEach(c => c.animate([
+            { transform: "translate(0,0)", opacity: 1 },
+            { transform: `translate(${Math.random() * 260 - 130}px, ${Math.random() * 180 - 50}px)`, opacity: 0 }
+        ], { duration: still ? 1 : 900, delay: still ? 0 : 600, fill: "both" }));
+        last = anim("out-cookie", [
+            { transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(1)", opacity: 1 }
+        ], 700, { delay: still ? 0 : 1000 });
+    }
+    last.onfinish = () => {
+        el("out-" + id).textContent = id === "cookie" ? text + ". Новая печенька завтра!" : text;
+        playing = false;
+    };
+}
