@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Пятница AI ❤️</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Пятница">
+<meta name="theme-color" content="#17152b">
+<meta property="og:title" content="Пятница AI">
+<meta property="og:description" content="Твой доброжелательный помощник">
+<meta property="og:url" content="https://supportsite.tatnet.app/">
+<meta property="og:image" content="https://supportsite.tatnet.app/avatar.png">
+
+    <link rel="stylesheet" href="style.css">
+<style>
+#splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#aa1c64,#600838);color:#fff;font:700 34px system-ui,sans-serif;animation:hide .6s 4.4s forwards}
+#splash svg{width:100%;max-width:520px;filter:drop-shadow(0 0 14px #ff1487)}
+.a,.b{animation:flow 1.8s linear infinite}.b{animation-duration:2.4s}
+@keyframes flow{to{transform:translateX(400px)}}
+@keyframes hide{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.a,.b{animation:none}}
+</style>
+<link rel="icon" href="avatar.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="features.css">
+</head>
+
+<body>
+<div id="splash"><svg viewBox="0 0 400 300" fill="none" stroke-linecap="round" aria-hidden="true"><g class="a"><path d="M-400 160 C-320 160 -280 70 -200 70 S-80 160 0 160 C80 160 120 70 200 70 S320 160 400 160 C480 160 520 70 600 70 S720 160 800 160" stroke="#ff1487" stroke-width="30"/><path d="M-400 160 C-320 160 -280 70 -200 70 S-80 160 0 160 C80 160 120 70 200 70 S320 160 400 160 C480 160 520 70 600 70 S720 160 800 160" stroke="#ff8ac6" stroke-width="6" transform="translate(0 -7)"/></g><g class="b"><path d="M-400 260 C-320 260 -280 170 -200 170 S-80 260 0 260 C80 260 120 170 200 170 S320 260 400 260 C480 260 520 170 600 170 S720 260 800 260" stroke="#ff1487" stroke-width="30"/><path d="M-400 260 C-320 260 -280 170 -200 170 S-80 260 0 260 C80 260 120 170 200 170 S320 260 400 260 C480 260 520 170 600 170 S720 260 800 260" stroke="#ff8ac6" stroke-width="6" transform="translate(0 -7)"/></g></svg><div>Пятница AI</div></div>
+
+
+    <main class="app">
+
+        <header class="header">
+<button type="button" id="chatsBtn" aria-label="Меню" title="Меню" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button>
+            <div class="avatar" id="avatar" aria-hidden="true"><img src="avatar.png" alt=""></div>
+
+            <div>
+                <h1>Пятница AI</h1>
+                <p>Твой доброжелательный помощник</p>
+            </div>
+        </header>
+
+        <div class="quick chat-only"><button type="button" onclick="quick('Помоги с задачей')">Помоги с задачей</button><button type="button" onclick="quick('Просто поболтаем')">Просто поболтать</button></div>
+<section id="chat" class="chat" aria-live="polite">
+
+            <div class="message friday">
+                <div class="message-name">
+                    Пятница
+                </div>
+
+                <div class="bubble">Здравствуй! Что-то случилось? Я Пятница, твой персональный помощник.
+
+Расскажи, что произошло, и я постараюсь тебя поддержать.
+
+Ещё я могу помочь с задачами по математике и физике: нажми + и пришли фото условия.</div>
+            </div>
+
+        </section>
+
+        <div id="typing" class="typing" role="status">
+            <i></i>Размышление
+        </div>
+
+        <section class="input-area chat-only">
+
+            <div id="photoPreview" class="photo-preview" hidden>
+                <img id="photoPreviewImg" alt="Выбранное фото">
+                <button
+                    type="button"
+                    id="photoRemove"
+                    class="photo-remove"
+                    onclick="removePhoto()"
+                    aria-label="Убрать фото"
+                    title="Убрать фото"
+                >✕</button>
+            </div>
+
+            <div class="bar">
+<button type="button" id="photoButton" onclick="choosePhoto()" aria-label="Добавить фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<textarea
+                id="userText"
+                placeholder="Спросите Пятницу"
+                rows="1"
+                aria-label="Сообщение"
+            ></textarea>
+<button type="button" id="sendButton" onclick="sendMessage()" class="send-button" aria-label="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</div>
+<input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                hidden
+            >
+
+        </section>
+
+        <section id="tools" class="panel">
+<h2>Дневник настроения</h2><div class="row"><button onclick="mood('😄')">😄 Супер</button><button onclick="mood('🙂')">🙂 Норм</button><button onclick="mood('😔')">😔 Грустно</button></div><p id="moods"></p>
+<h2>Таймер учёбы</h2><div id="clock">25:00</div><button id="timerBtn" onclick="timer()">Старт</button>
+<h2>Напоминания</h2><div class="row"><input id="remText" placeholder="Что напомнить" aria-label="Что напомнить"><input id="remTime" type="time" aria-label="Время"><button onclick="addRem()">+</button></div><small>Срабатывают, пока сайт открыт.</small><div id="rems"></div>
+<h2>🏒 Хоккейный уголок</h2>
+<a class="link" href="https://news.sportbox.ru/Vidy_sporta/Hokkej/KHL/traktor" target="_blank" rel="noopener">Матчи и новости «Трактора»</a>
+<button onclick="document.querySelector('nav [data-tab=chat]').click(); quick('Давай поболтаем про Трактор')">Поболтать про «Трактор»</button>
+<h2>💌 Письмо себе в будущее</h2><textarea id="letterText" rows="3" placeholder="Привет, будущая я…" aria-label="Письмо"></textarea><label>Открыть <input type="date" id="letterDate"></label><button onclick="addLetter()">Запечатать</button><div id="letters"></div>
+<h2>🥅 Хоккейный тест</h2><div id="quiz"></div>
+<h2>Избранное</h2><div id="favs"></div></section>
+<section id="holiday" class="panel"><div id="games"></div>
+<a class="link" href="https://www.khl.ru/calendar/" target="_blank" rel="noopener">Расписание и счёт на khl.ru</a>
+<small id="khlSource"></small></section>
+<section id="ball" class="panel center"><div class="games"><button type="button" onclick="game('coin')" data-game="coin">🪙 Монетка</button><button type="button" onclick="game('hat')" data-game="hat">🎩 Шляпа</button><button type="button" onclick="game('ticket')" data-game="ticket">🎫 Билетик</button><button type="button" onclick="game('cookie')" data-game="cookie">🥠 Печенье</button></div><div id="g-coin" class="game"><h2>Да или нет?</h2><button type="button" class="toy" onclick="play('coin')" aria-label="Да или нет?"><span id="coinBody"><b>ДА</b><b>НЕТ</b></span></button><p id="out-coin" class="out" role="status">Нажми!</p></div><div id="g-hat" class="game" hidden><h2>Шляпа с заданиями</h2><button type="button" class="toy" onclick="play('hat')" aria-label="Шляпа с заданиями"><span id="note">📜</span><span id="hatBody">🎩</span></button><p id="out-hat" class="out" role="status">Нажми!</p></div><div id="g-ticket" class="game" hidden><h2>Повезёт ли на экзамене?</h2><button type="button" class="toy" onclick="play('ticket')" aria-label="Повезёт ли на экзамене?"><span id="slot"></span><span id="ticketBody">БИЛЕТ №<i id="num">?</i></span></button><p id="out-ticket" class="out" role="status">Нажми!</p></div><div id="g-cookie" class="game" hidden><h2>Печенье с предсказанием</h2><button type="button" class="toy" onclick="play('cookie')" aria-label="Печенье с предсказанием"><svg id="left" viewBox="0 0 200 130"><path d="M100 25C60 5 8 35 12 80c25 20 55 5 72-5L98 62 86 48z" fill="#e8a94f" stroke="#a86a1e" stroke-width="4"/></svg><svg id="right" viewBox="0 0 200 130"><path d="M100 25c40-20 92 10 88 55-25 20-55 5-72-5L98 62 86 48z" fill="#e8a94f" stroke="#a86a1e" stroke-width="4"/></svg><span id="crumbs"></span></button><p id="out-cookie" class="out" role="status">Нажми!</p></div></section>
+<section id="settings" class="panel">
+<h2>Характер</h2><select id="persona"><option value="friend">Подружка</option><option value="bold">Дерзкая подруга</option><option value="tutor">Строгий репетитор</option><option value="listener">Спокойный слушатель</option><option value="cobbler">Сапожница (мат, 18+)</option><option value="custom">Свой</option></select>
+<input id="cName" placeholder="Имя своего персонажа" maxlength="30"><textarea id="cText" rows="3" placeholder="Какой у него характер" maxlength="300"></textarea>
+<select id="icon" aria-label="Иконка"><option value="">Розовые линии</option><option>❤️</option><option>🌙</option><option>🐱</option><option>⭐</option><option>🌸</option></select>
+<label><input type="checkbox" id="swear"> Подружке можно материться (без обзывательств)</label>
+<h2>Тема</h2><select id="theme"><option value="">Фиолетовая</option><option value="pink">Розовая</option><option value="blue">Синяя</option></select><p class="notice">
+            Пятница — виртуальный помощник.
+            Она не заменяет специалистов, она может только выслушать.
+            Текст и фото
+            отправляются в GigaChat, чтобы получить ответ.
+        </p></section>
+<p class="help">Если грозит опасность: <a href="tel:112">112</a>. Детский телефон доверия: <a href="tel:88002000122">8-800-2000-122</a></p>
+<nav><button data-tab="chat" class="active" aria-label="Чат" title="Чат"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.500C4 6.500 6 5 8.200 5c1.700 0 3 1 3.800 2.300C12.800 6 14.100 5 15.800 5 18 5 20 6.500 20 9.500 20 15.400 12 20 12 20z"/></svg></button><button data-tab="holiday" aria-label="Прогнозы КХЛ" title="Прогнозы КХЛ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l8 14h6v3h-8L4 6M19 3l-4.500 8M10 17l-1.500 3H4v-3z"/></svg></button><button data-tab="ball" aria-label="Игры" title="Игры"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/></svg></button><button data-tab="tools" aria-label="Помощник" title="Помощник"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg></button></nav>
+
+
+    <div id="shade" onclick="toggleMenu()"></div>
+<aside id="menu"><h2>Пятница AI</h2><button type="button" onclick="newChat()">➕ Новый чат</button><div id="chatList" class="panel-list"></div>
+<button type="button" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.500v5M8 14.500v5"/></svg> Настройки</button></aside>
+</main>
+
+    <script src="script.js"></script>
+<script src="features.js"></script>
+
+</body>
+</html>
